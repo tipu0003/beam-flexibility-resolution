@@ -48,3 +48,8 @@ The file ma2017_differences.csv contains coordinates digitized from Figs. 4 and 
 ## Interpretation
 
 protocol.md records the initial design. Additional comparisons include a noise-weighted shift, new FE locations, the proportional plane-stress correction and drift interval sensitivity. The code checks measurement uncertainty under a stated model. No safety assessment or field deployment has been undertaken. See the accompanying manuscript for the assumptions and the distinction between statistical and model errors.
+
+
+## Camera registration and sensitivity to the second cut
+
+[Data, code and replication instructions](resolution_checks/README.md) cover the pairing diagnostic, 115 dependent stage differences, two-view tests, 232 further MAPDL solutions and a separate test for aligned profiles. The revised view analysis identified 13/15 multiple-notch states on one beam and missed the 1 and 2 mm second cuts. The original single-scan experiment remains separate.
