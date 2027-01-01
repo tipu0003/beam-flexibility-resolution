@@ -2,6 +2,8 @@
 
 This repository accompanies the study by Rupesh Kumar Tipu on resolving the spread of additional beam flexibility from static deflections. It contains numerical displacement data from ANSYS Mechanical APDL 2024 R1, the input generators, a reanalysis of one published experiment, and the scripts that reproduce the figures and tables.
 
+The [optical and finite-element validation](extension/README.md) adds 20 progressive notch states, 21 individual load records, the 48-frame image-noise study, independent checks, the literature table and ten additional native solver views. Run `python extension/run_checks.py` separately after installing the extra packages noted there. The optical beam states come from one beam. The camera-noise replay combines measured image errors with numerical beam signals.
+
 See [SINGLE_SCAN.md](SINGLE_SCAN.md) for the one-profile method, numerical checks, limitations and five native ANSYS graphics. The original two-stage gauge analysis remains available.
 
 ## Reproduce the analysis
