@@ -36,7 +36,7 @@ def sim(args):
             return q
         ok=yes(0)
         err=abs(v-c)
-        rows.append([name,'test' if c in (.43,.665) else 'development',c,w,h,dr,std,label,N,ok.sum(),yes(.02).sum(),yes(w).sum(),err.mean()*3000,np.median(err)*3000,(err<w/2).mean()])
+        rows.append([name,'test' if c in (.43,.665) else 'development',c,w,h,dr,std,label,N,ok.sum(),yes(.02).sum(),yes(w).sum(),err.mean()*3000,np.median(err)*3000,(err<w/2-1e-12).mean()])
     test('mid',U,np.full(N,48))
     test('random',U,r)
     test('pilot',U,j)
