@@ -53,3 +53,8 @@ protocol.md records the initial design. Additional comparisons include a noise-w
 ## Camera registration and sensitivity to the second cut
 
 [Data, code and replication instructions](resolution_checks/README.md) cover the pairing diagnostic, 115 dependent stage differences, two-view tests, 232 further MAPDL solutions and a separate test for aligned profiles. The revised view analysis identified 13/15 multiple-notch states on one beam and missed the 1 and 2 mm second cuts. The original single-scan experiment remains separate.
+
+
+## Shallow second slots in registered profiles
+
+The [registered-profile extension](shallow/README.md) includes the analysis plan, probability bounds, design-specific limits, 144 new ANSYS solutions, 15 native field views and paired comparisons against the screen and combined rule. The new layouts test numerical transfer. The optical records concern one specimen.
