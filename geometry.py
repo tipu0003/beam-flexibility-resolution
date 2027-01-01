@@ -1,4 +1,4 @@
-"""Vector geometry, gauge layout, compliance profiles and plane-stress mesh.
+"""Vector geometry, gauge layout and compliance profiles.
 Run python geometry.py. All coordinates in the file figure are in points.
 """
 from pathlib import Path
@@ -16,7 +16,7 @@ mpl.rcParams.update({
 })
 navy, teal, orange = "#193650", "#00796b", "#ba481e"
 muted, pale, grid = "#446176", "#c3d0d7", "#678599"
-W,H=460.8,455
+W,H=460.8,290
 fig=plt.figure(figsize=(W/72,H/72),facecolor="white")
 ax=fig.add_axes([0,0,1,1],xlim=(0,W),ylim=(H,0),frame_on=False)
 ax.set_axis_off()
@@ -145,58 +145,7 @@ for x in (1080,1170,1290,1410,1500):
 text((xleft+xright)/2,277,r"Position $x$ (mm)",9.3)
 line(3,287,W-3,287,pale,.52)
 
-# (c) Structured plane-stress grid, cropped to x = 1140:1440 mm.
-# Column indices i=0..799, rows j=0..15. Omit the 16 x 4 cutout.
-heading(299,"c","Plane-stress mesh at the bottom cut","Thickness 60 mm")
-N,M=800,16
-pitch=3000/N
-assert pitch==60/M==3.75
-left,right=1140,1440
-scale=(430-40)/(right-left)
-xm=lambda x: 40+(x-left)*scale
-ym=lambda y: 333+(30-y)*scale
-# Build the actual union of cell edges so shared boundaries are single strokes.
-edges=set()
-count=0
-for i in range(N):
-    for j in range(M):
-        xc=(i+.5)*pitch
-        yc=(j+.5)*pitch-30
-        if 1260<xc<1320 and yc<-15: continue
-        count+=1
-        if not left<xc<right: continue
-        corners=[(i,j),(i+1,j),(i+1,j+1),(i,j+1)]
-        for A,B in zip(corners,corners[1:]+corners[:1]):
-            edges.add(tuple(sorted((A,B))))
-assert count==N*M-16*4
-mesh=[[(xm(i*pitch),ym(j*pitch-30)) for i,j in edge] for edge in sorted(edges)]
-ax.add_collection(LineCollection(mesh,color=grid,lw=.34,zorder=3))
-line(xm(left),ym(30),xm(right),ym(30),navy,.91)
-for start,stop in [(left,1260),(1320,right)]:
-    line(xm(start),ym(-30),xm(stop),ym(-30),navy,.91)
-ax.plot([xm(1260),xm(1260),xm(1320),xm(1320)],
-        [ym(-30),ym(-15),ym(-15),ym(-30)],lw=1.25,color=orange,
-        solid_capstyle="butt",solid_joinstyle="miter",zorder=6)
-for yy in [ym(30),ym(-30)]:
-    line(25,yy,xm(left)-2,yy,muted,.5)
-vdim(28,ym(30),ym(-30),"60 mm")
-for x,where in [(left,"left"),(1290,"center"),(right,"right")]:
-    text(xm(x),319,r"$x="+str(x)+"$ mm",8.8,where)
-    line(xm(x),325,xm(x),ym(30)-1,muted,.52)
-# Depth dimension inside the cut. Length indicated independently below.
-yd0,yd1=ym(-15),ym(-30)
-xx=xm(1274)
-line(xx,yd0,xx,yd1,orange,.58)
-for yy,d in ((yd0,1),(yd1,-1)):
-    poly([(xx,yy),(xx-1.22,yy+d*3.9),(xx+1.22,yy+d*3.9)],orange)
-line(xm(1260),yd1,xx+3.8,yd1,orange,.49)
-text(xx+6,(yd0+yd1)/2,"15 mm",8.65,"left",orange)
-for x in [1260,1320]:
-    line(xm(x),yd1+1,xm(x),yd1+20,orange,.5)
-dim(xm(1260),xm(1320),yd1+17,"60 mm",orange)
-text(40,443,r"$800\times16$ base grid",9,"left",muted)
-text(430,443,r"$3.75\,\mathrm{mm}\times3.75\,\mathrm{mm}$ elements",9,"right",muted)
 fig.savefig(Path(__file__).resolve().with_name("geometry.pdf"),
-            metadata={"Title":"Four-point loading, compliance profiles and the plane-stress mesh",
+            metadata={"Title":"Four-point loading, compliance profiles",
                       "Author":None,"CreationDate":None,"ModDate":None})
 plt.close(fig)

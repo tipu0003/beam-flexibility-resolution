@@ -10,4 +10,5 @@ def call(name):
 if __name__=='__main__':
     if '--ansys' in sys.argv:
         for name in ['mapdl','pack','checks','transfer','fresh']:call(name)
-    for name in ['analyse','audit','simulate','robustness','followup','resolution','geometry','notch','figures']:call(name)
+    for name in ['analyse','audit','simulate','robustness','followup','resolution','geometry','figures']:call(name)
+    subprocess.run([sys.executable,'run_scan.py']+sys.argv[1:],cwd=d,check=True)

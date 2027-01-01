@@ -1,0 +1,9 @@
+# Single-scan extension, 1 January 2027
+
+Internal design record after an analytical spacing screen and before the new FE series. This is not an external preregistration.
+
+Primary endpoint: rejection of the entire one-point-plus-drift model in a single damaged profile measured against a separately noisy stored intact profile, no pilot and no temporal averaging. Simultaneous vertical displacements along 3 m at 5 mm intervals (601 readings per state), sigma 0.2 micrometres per reading per state. Independent Gaussian errors; assess departures. Known reference shape. Local one-sided 105 mm template score at 0.020 and residual chi-square at 0.005 for each bracket. Require incompatibility for every bracket. Nominal bound 0.025, target at least 0.90 mean rejection for the weak zones without exceeding 0.05 under point controls. Compare with sparse two-scan results. No increase in load. Preserve the earlier span bound as a separate protocol. Do not select whichever protocol rejects.
+
+Evaluate all 72 previous follow-up cases, 24 new uniform zones at h=.15 width 105 mm, 6 plane-stress positions at two meshes, and 6 physical spring models with randomly perturbed readings. Primary cases include all failures. Also test spatial correlation, covariance mismatch, signal width mismatch and sensor count. The 105 mm alternative motivated the template before these new FE checks. No prospective physical validation is implied.
+
+Follow-up after discovering excessive false alarms for a miscalibrated raw energy test: freeze the Student and F tests (adaptive.py, same threshold allocation) before examining 16 additional independently sampled positions in plane stress and eight spring controls (scan_external.py). Use 5 mm spacing in the independent-noise test. Also assess 2.5 mm with specified AR(1) correlation of 0.5. Additional solves check sensitivity to a shape different from the beam, not physical repeatability.

@@ -1,6 +1,8 @@
 # Resolving the spatial extent of stiffness loss in a beam
 
-This repository accompanies the study by Rupesh Kumar Tipu on a two-stage static loading test. It contains numerical displacement data from ANSYS Mechanical APDL 2024 R1, the input generators, a reanalysis of one published experiment, and the scripts that reproduce the figures and tables.
+This repository accompanies the study by Rupesh Kumar Tipu on resolving the spread of additional beam flexibility from static deflections. It contains numerical displacement data from ANSYS Mechanical APDL 2024 R1, the input generators, a reanalysis of one published experiment, and the scripts that reproduce the figures and tables.
+
+See [SINGLE_SCAN.md](SINGLE_SCAN.md) for the one-profile method, numerical checks, limitations and five native ANSYS graphics. The original two-stage gauge analysis remains available.
 
 ## Reproduce the analysis
 
@@ -11,7 +13,7 @@ python -m pip install -r requirements.txt
 python run.py
 ```
 
-The default run uses the archived arrays. It redraws five PDF figures and recalculates the CSV tables in results. The analysis environment used NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3 and Matplotlib 3.10.8. Seeds appear in the scripts. Results can differ slightly with numerical libraries. Running in a separate copy preserves the supplied arrays and tables.
+The default run uses the archived arrays. It redraws the analytical diagram, geometry schematic, statistical plots and experiment comparison and recalculates the CSV tables in results. The analysis environment used NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3 and Matplotlib 3.10.8. Seeds appear in the scripts. Results can differ slightly with numerical libraries. Running in a separate copy preserves the supplied arrays and tables.
 
 To rebuild the displacements, use a licensed installation of ANSYS Mechanical APDL 2024 R1 with AWP_ROOT241 set. The scripts use its Windows executable. N_WORKERS limits concurrent solves. The default campaign uses up to seven independent jobs of four threads each. Lower N_WORKERS to fit the available licence, memory and cores.
 
@@ -27,15 +29,15 @@ Each solver job writes its APDL input and log under jobs. The solver run regener
 | --- | --- |
 | mapdl.py, pack.py, ansys.npz | 96 solves. Three batches of 20 changed beams plus one intact reference each. Fourteen comparisons of one and two zones plus one reference. Eighteen plane-stress solves on three meshes. Keys combine job and case. Each array is downward neutral-axis displacement in mm from left to right, including supports. |
 | checks.py, checks.npz | 21 enhanced-strain plane-stress solves. Full neutral-axis arrays in mm. Cases include four rectangular cuts. |
-| transfer.py, transfer.npz, notch.npz | 11 further solves. One amplitude correction from the left loading station on the 800 mesh, tested at higher resolution. The 1600 cut60 rerun exports U in mm with rows from bottom to top, columns from 1,140 to 1,440 mm at 1.875 mm spacing, and components x,y. Nodes inside the void have no solution and the plotting script excludes the missing elements. |
+| transfer.py, transfer.npz, notch.npz | 11 further solves. One amplitude correction from the left loading station on the 800 mesh, tested at higher resolution. The 1600 cut60 rerun exports U in mm with rows from bottom to top, columns from 1,140 to 1,440 mm at 1.875 mm spacing, and components x,y. The current figures use only native solver exports for fields and mesh. |
 | fresh.py, fresh.npz | 78 solves, including six reference solves, 24 uniform zones, 24 symmetric pairs and 24 narrow zones. Arrays keep every sixth station of the 1,200-element mesh. |
 | design.py, audit.py | Linear contrasts, support covariance, interval tests by quadratic subdivision and a separate polynomial check. |
 | analyse.py | Case-wise verification, mesh checks, digitized displacements and exterior fits. |
 | simulate.py | Grid comparison, point controls and two-atom boundary controls. The deliberately misspecified omit and reuse cases have no guaranteed level. |
 | robustness.py, followup.py, resolution.py | Continuous mechanical simulations, independent FE cases, calibration endpoint checks and repeat averaging. |
-| geometry.py, figures.py, notch.py | Vector figures, including nominal displacement-gradient fields on retained elements. |
+| geometry.py, figures.py, scan_figure.py | Schematics and statistical or experimental figures. The legacy notch.py reconstruction is excluded from the manuscript and build. |
 
-The arrays count individual static solves, including repeated reference solutions. They do not represent 206 experimental specimens. The reported limits concern the distance between the extremes of positive extra flexibility. They cannot establish the total length of damaged material, the number of cracks or structural capacity. A non-rejection is inconclusive.
+The arrays count individual static solves, including repeated reference solutions. The original 206 solves plus 75 new ones give 281 computations, excluding reruns for graphics. Each is a deterministic calculation. The reported limits concern the distance between the extremes of positive extra flexibility. They cannot establish the total length of damaged material, the number of cracks or structural capacity. A non-rejection is inconclusive.
 
 ## Physical data and credit
 
