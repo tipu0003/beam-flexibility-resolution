@@ -1,0 +1,2 @@
+maximum upper bound 0.018998577913115756
+largest absolute discrepancy 5.649777520821964e-16

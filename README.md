@@ -58,3 +58,8 @@ protocol.md records the initial design. Additional comparisons include a noise-w
 ## Shallow second slots in registered profiles
 
 The [registered-profile extension](shallow/README.md) includes the analysis plan, probability bounds, design-specific limits, 144 new ANSYS solutions, 15 native field views and paired comparisons against the screen and combined rule. The new layouts test numerical transfer. The optical records concern one specimen.
+
+
+## Aligned profiles with correlated spatial errors
+
+See [colored](colored/README.md) for the adaptive single-profile test, its simultaneous Gaussian model check, 360 new MAPDL solutions, and the separate numerical study of four simultaneous measurement lines. The aligned procedure does not apply across an unregistered camera join.
