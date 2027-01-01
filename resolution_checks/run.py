@@ -2,6 +2,9 @@
 import os,sys,subprocess
 from pathlib import Path
 root=Path(__file__).resolve().parent
+source=root.parent/'extension'
+if not (source/'ma2019_aggregate.csv').is_file():
+    subprocess.run([sys.executable,str(source/'extract_ma_thesis.py')],cwd=source,check=True)
 for name in ['check','audit','external','scan','direct','differences','registered','figures']:
     print('Running',name,flush=True)
     subprocess.run([sys.executable,str(root/(name+'.py'))],check=True,

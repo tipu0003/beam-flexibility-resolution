@@ -4,11 +4,11 @@ The measured profiles concern successive saw cuts on one beam and multiple stati
 
 ## Reproduce
 
-Use Python 3.12, NumPy 2, SciPy, pandas and Matplotlib as in the repository requirements. Run from the repository root.
+Use Python 3.12, NumPy 2, SciPy, pandas, Matplotlib and PyMuPDF 1.26.6 as in the repository requirements. Run from the repository root.
 
     python resolution_checks/run.py
 
-The scripts read the earlier [Ma data and attribution](../extension/README.md) and [individual load measurements](../ATTRIBUTION_2017.md). The original exterior diagnostic has a redundant differenced column. Numerical completion of that column can change a borderline decision. The reproduction assertions use the archived study environment. The side scores do not depend on that diagnostic.
+The entry point calls the existing extractor when the aggregate CSV is missing. This downloads the thesis from the University of Seville and validates its SHA-256. For offline use place the original PDF at extension/ma_thesis.pdf before running. The thesis itself is not redistributed.\n\nThe scripts read the earlier [Ma data and attribution](../extension/README.md) and [individual load measurements](../ATTRIBUTION_2017.md). The original exterior diagnostic has a redundant differenced column. Numerical completion of that column can change a borderline decision. The reproduction assertions use the archived study environment. The side scores do not depend on that diagnostic.
 
 * check.py examines the pairing choices and one fixed template per side. audit.py uses a second calculation of bending work and a separate seven-hinge full-span residual test. external.py checks the first 76 solutions, mesh sensitivity and the fixed-direction bound.
 * scan.py implements the two-view procedure and the 12-position numerical challenge. direct.py independently calculates the scores with quadrature and explicit hinge regressions. differences.py classifies same-setup stage changes. registered.py tests a separate combined procedure for aligned profiles. figures.py redraws the two statistical figures.
